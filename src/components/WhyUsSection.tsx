@@ -46,7 +46,7 @@ const WhyUsSection = () => {
             return (
               <div 
                 key={p.title} 
-                className="bg-white/90 backdrop-blur-sm p-6 rounded-2xl shadow-soft hover:shadow-soft-xl border border-border/50 hover:border-primary/30 transition-all duration-300 flex items-start gap-5 animate-fade-in-up hover:-translate-y-1 group"
+                className="bg-white/90 backdrop-blur-sm p-6 rounded-2xl card-3d border border-border/50 hover:border-primary/30 flex items-start gap-5 animate-fade-in-up group"
                 style={{ animationDelay: `${i * 100}ms` }}
               >
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 text-primary flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-sm border border-primary/10">

@@ -64,6 +64,13 @@ export default {
         'soft-xl': '0 20px 40px -15px rgba(0,0,0,0.05)',
         'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
         'glow': '0 0 20px rgba(59, 130, 246, 0.5)',
+        '3d': '0px 10px 30px -5px rgba(0, 0, 0, 0.1), 0px 4px 10px -2px rgba(0, 0, 0, 0.06), 0px 2px 4px -1px rgba(0, 0, 0, 0.04)',
+        '3d-hover': '0px 25px 50px -12px rgba(0, 0, 0, 0.25), 0px 12px 24px -6px rgba(0, 0, 0, 0.15), 0px 4px 8px -2px rgba(0, 0, 0, 0.1)',
+        '3d-button': '0px 6px 15px -3px rgba(0, 0, 0, 0.15), 0px 3px 6px -2px rgba(0, 0, 0, 0.1), inset 0px 1px 0px rgba(255, 255, 255, 0.4), inset 0px -2px 0px rgba(0, 0, 0, 0.1)',
+        '3d-button-hover': '0px 12px 25px -5px rgba(0, 0, 0, 0.2), 0px 6px 12px -3px rgba(0, 0, 0, 0.12), inset 0px 1px 0px rgba(255, 255, 255, 0.5), inset 0px -2px 0px rgba(0, 0, 0, 0.15)',
+        '3d-button-active': '0px 2px 4px rgba(0, 0, 0, 0.1), inset 0px 4px 8px rgba(0, 0, 0, 0.15)',
+        '3d-card': '0px 15px 35px -5px rgba(0,0,0,0.07), 0px 5px 15px -3px rgba(0,0,0,0.04), inset 0px 1px 0px rgba(255,255,255,0.7)',
+        '3d-card-hover': '0px 30px 60px -10px rgba(0,0,0,0.12), 0px 15px 30px -5px rgba(0,0,0,0.08), 0px 5px 10px -2px rgba(0,0,0,0.04), inset 0px 1px 0px rgba(255,255,255,0.9)',
       },
       keyframes: {
         "accordion-down": {

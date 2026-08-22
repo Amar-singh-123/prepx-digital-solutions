@@ -87,13 +87,13 @@ const HeroSection = () => {
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
               <Link
                 to="/hire-developers"
-                className="bg-primary text-white hover:bg-primary/90 hover:-translate-y-1 hover:shadow-glow transition-all duration-300 px-8 py-4 font-bold text-sm uppercase tracking-wider rounded-xl flex items-center justify-center gap-2"
+                className="bg-primary text-white hover:bg-primary/90 btn-3d px-8 py-4 font-bold text-sm uppercase tracking-wider rounded-xl flex items-center justify-center gap-2"
               >
                 Hire Developers <ArrowRight size={18} />
               </Link>
               <Link
                 to="/mvp-development"
-                className="bg-white/80 backdrop-blur-sm text-ink border border-border/60 hover:border-primary/50 hover:bg-white hover:shadow-soft transition-all duration-300 px-8 py-4 font-bold text-sm uppercase tracking-wider rounded-xl flex items-center justify-center"
+                className="bg-white/80 backdrop-blur-sm text-ink border border-border/60 hover:border-primary/50 hover:bg-white btn-3d px-8 py-4 font-bold text-sm uppercase tracking-wider rounded-xl flex items-center justify-center"
               >
                 Start Your MVP
               </Link>
@@ -116,7 +116,7 @@ const HeroSection = () => {
             <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-primary/5 to-transparent rounded-[2rem] transform rotate-2 scale-105 blur-sm" />
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
             
-            <div className="relative w-full h-full rounded-3xl overflow-hidden shadow-soft-xl border border-white/40 bg-muted/20">
+            <div className="relative w-full h-full rounded-3xl overflow-hidden card-3d border border-white/60 bg-muted/20">
               {loading ? (
                 <div className="w-full h-full animate-pulse bg-muted/50" />
               ) : slides.length > 0 ? (
@@ -156,7 +156,7 @@ const HeroSection = () => {
             )}
             
             {/* Floating decorative elements */}
-            <div className="absolute top-1/4 -left-8 bg-white/90 backdrop-blur-xl p-4 rounded-2xl shadow-glass border border-white/50 flex items-center gap-4 animate-float z-20" style={{ animationDuration: '6s', animationDelay: '-2s' }}>
+            <div className="absolute top-1/4 -left-8 bg-white/90 backdrop-blur-xl p-4 rounded-2xl shadow-3d border border-white/80 flex items-center gap-4 animate-float z-20" style={{ animationDuration: '6s', animationDelay: '-2s' }}>
               <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold shadow-inner">{"</>"}</div>
               <div>
                 <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider">Sprint</p>

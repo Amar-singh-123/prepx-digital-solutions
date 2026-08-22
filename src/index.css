@@ -71,4 +71,13 @@
   .text-ink { color: hsl(var(--ink)); }
   .bg-surface { background-color: hsl(var(--surface)); }
   .border-ink { border-color: hsl(var(--ink)); }
+
+  /* 3D Utilities */
+  .btn-3d {
+    @apply shadow-3d-button transition-all duration-300 hover:shadow-3d-button-hover hover:-translate-y-1 active:translate-y-0 active:shadow-3d-button-active;
+  }
+  .card-3d {
+    @apply shadow-3d-card transition-all duration-500 hover:shadow-3d-card-hover hover:-translate-y-2;
+  }
 }
+

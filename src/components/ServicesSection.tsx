@@ -76,7 +76,7 @@ const ServicesSection = () => {
                 <Link
                   key={s.id || s.title}
                   to={s.link || "#"}
-                  className="bg-white/80 backdrop-blur-sm border border-border/60 p-8 rounded-3xl shadow-soft hover:shadow-soft-xl hover:border-primary/30 transition-all duration-500 group flex flex-col animate-fade-in-up hover:-translate-y-2 relative overflow-hidden"
+                  className="bg-white/80 backdrop-blur-sm border border-border/60 p-8 rounded-3xl card-3d hover:border-primary/30 group flex flex-col animate-fade-in-up relative overflow-hidden"
                   style={{ animationDelay: `${i * 100}ms` }}
                 >
                   <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 text-primary flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-sm border border-primary/10">
@@ -94,7 +94,7 @@ const ServicesSection = () => {
         </div>
 
         <div className="mt-16 text-center">
-          <Link to="/services" className="inline-flex items-center justify-center px-8 py-3.5 border border-border text-ink hover:border-primary/50 hover:bg-surface font-semibold text-sm uppercase tracking-wider rounded-lg transition-all shadow-sm">
+          <Link to="/services" className="btn-3d inline-flex items-center justify-center px-8 py-3.5 border border-border text-ink hover:border-primary/50 hover:bg-surface font-semibold text-sm uppercase tracking-wider rounded-lg">
             View All 15+ Services &rarr;
           </Link>
         </div>

@@ -63,7 +63,7 @@ const TechStackSection = () => {
             ))
           ) : (
             groups.map((g, i) => (
-              <div key={g.id || g.label} className="bg-white/90 backdrop-blur-sm border border-border/60 rounded-2xl p-8 shadow-soft hover:shadow-soft-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 animate-fade-in-up group relative overflow-hidden" style={{ animationDelay: `${i * 100}ms` }}>
+              <div key={g.id || g.label} className="bg-white/90 backdrop-blur-sm border border-border/60 rounded-2xl p-8 card-3d hover:border-primary/30 animate-fade-in-up group relative overflow-hidden" style={{ animationDelay: `${i * 100}ms` }}>
                 <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-xl -mr-8 -mt-8 group-hover:bg-primary/10 transition-colors" />
                 <div className="flex items-center gap-4 mb-8 relative z-10">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center text-primary font-bold font-display text-lg group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-sm border border-primary/10">

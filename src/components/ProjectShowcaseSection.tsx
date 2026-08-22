@@ -104,7 +104,7 @@ const ProjectShowcaseSection = () => {
               <div
                 key={project.title}
                 onClick={() => setSelectedProject(project)}
-                className="group cursor-pointer relative rounded-3xl bg-white/90 backdrop-blur-md border border-border/60 hover:border-transparent transition-all duration-500 shadow-soft hover:shadow-soft-xl hover:-translate-y-2 overflow-hidden animate-fade-in-up flex flex-col"
+                className="group cursor-pointer relative rounded-3xl bg-white/90 backdrop-blur-md border border-border/60 hover:border-transparent card-3d overflow-hidden animate-fade-in-up flex flex-col"
                 style={{ animationDelay: `${i * 100}ms` }}
               >
                 {/* Decorative background glow on hover */}
@@ -155,9 +155,8 @@ const ProjectShowcaseSection = () => {
             );
           }))}
         </div>
-        
         <div className="mt-16 text-center">
-          <Link to="/portfolio" className="inline-flex items-center justify-center px-8 py-3.5 border border-border text-ink hover:border-primary/50 hover:bg-white font-semibold text-sm uppercase tracking-wider rounded-lg transition-all shadow-sm">
+          <Link to="/portfolio" className="btn-3d inline-flex items-center justify-center px-8 py-3.5 border border-border text-ink hover:border-primary/50 hover:bg-white font-semibold text-sm uppercase tracking-wider rounded-lg">
             View Complete Portfolio &rarr;
           </Link>
         </div>

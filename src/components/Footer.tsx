@@ -76,6 +76,7 @@ const Footer = () => {
               <li><Link to="/industries" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Industries</Link></li>
               <li><Link to="/hire-developers" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Hire Developers</Link></li>
               <li><a href="https://wa.me/919504007442" target="_blank" rel="noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors">WhatsApp Chat</a></li>
+              <li><Link to="/software-development-company-in-bihar" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Software Company in Bihar</Link></li>
               <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</a></li>
               <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Terms of Service</a></li>
             </ul>
