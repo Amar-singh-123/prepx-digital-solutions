@@ -20,12 +20,20 @@ const Index = () => {
     "url": "https://www.prepxinfotech.com",
     "logo": "https://www.prepxinfotech.com/logo-icon.png",
     "description": "Leading software development and IT consulting company.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Patna",
-      "addressRegion": "Bihar",
-      "addressCountry": "IN"
-    }
+    "address": [
+      {
+        "@type": "PostalAddress",
+        "addressLocality": "Patna",
+        "addressRegion": "Bihar",
+        "addressCountry": "IN"
+      },
+      {
+        "@type": "PostalAddress",
+        "addressLocality": "Chapra",
+        "addressRegion": "Bihar",
+        "addressCountry": "IN"
+      }
+    ]
   });
 
   return (
