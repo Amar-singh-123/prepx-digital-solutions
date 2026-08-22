@@ -17,7 +17,8 @@ import Careers from "./pages/Careers.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import ServiceDetails from "./pages/ServiceDetails.tsx";
-import SoftwareCompanyBihar from "./pages/SoftwareCompanyBihar.tsx";
+import LocationLanding from "./pages/LocationLanding.tsx";
+import { locations } from "./data/locations";
 
 const queryClient = new QueryClient();
 
@@ -41,7 +42,16 @@ const App = () => (
           <Route path="/products/:productId" element={<ProductDetails />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/software-development-company-in-bihar" element={<SoftwareCompanyBihar />} />
+          
+          {/* Dynamic Location SEO Landing Pages */}
+          {locations.map((loc) => (
+            <Route 
+              key={loc.slug} 
+              path={`/${loc.slug}`} 
+              element={<LocationLanding location={loc} />} 
+            />
+          ))}
+
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

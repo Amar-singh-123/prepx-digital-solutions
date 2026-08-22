@@ -81,8 +81,8 @@ const HeroSection = () => {
                 <svg className="absolute w-full h-4 -bottom-1 left-0 text-primary/20" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" strokeWidth="4"/></svg>
               </span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 font-sans leading-relaxed">
-              PrepX Infotech is a full-stack software development company helping startups and enterprises hire skilled developers, build mobile-first products, and go from idea to MVP in weeks — not months.
+            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed font-light">
+              PrepX Infotech is a software development company headquartered in Bihar, India, helping startups and businesses build modern digital products for markets across India and globally.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
               <Link
