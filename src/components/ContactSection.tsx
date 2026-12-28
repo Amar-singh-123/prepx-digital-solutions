@@ -1,168 +1,289 @@
 import { useState } from "react";
-import { Mail, Phone, Linkedin } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { ArrowRight, CheckCircle2, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { showErrorAlert, showSuccessAlert, showWarningAlert } from "@/lib/alerts";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { RevealBlock } from "@/components/MotionPrimitives";
+import MagneticButton from "@/components/MagneticButton";
+
+const serviceOptions = [
+  "Custom Software Development",
+  "Website Development",
+  "Web Application Development",
+  "Android Application Development",
+  "iOS Application Development",
+  "Flutter Development",
+  "React and Backend Development",
+  "ERP Development",
+  "School Management Software",
+  "Hospital Management Software",
+  "HRMS Software",
+  "API Development",
+  "SaaS Development",
+  "Maintenance and Support",
+  "Dedicated Developers / Staff Augmentation",
+];
+
+const timelineOptions = [
+  "Immediate (Within 2 weeks)",
+  "1–2 Months",
+  "3+ Months / Phased Rollout",
+  "Exploring Scope & Engagement Model",
+];
 
 const ContactSection = () => {
-  const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittedSuccess, setSubmittedSuccess] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    service: "General Inquiry",
+    phone: "",
+    service: "Custom Software Development",
+    timeline: "1–2 Months",
     message: "",
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      toast({ title: "Validation Error", description: "Please fill out all required fields.", variant: "destructive" });
+    const trimmedEmail = formData.email.trim();
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
+
+    if (!formData.name.trim() || !emailValid || !formData.message.trim()) {
+      void showWarningAlert(
+        "Check Required Fields",
+        "Please enter your full name, a valid email address, and a brief project summary."
+      );
       return;
     }
-    
+
     setIsSubmitting(true);
     try {
-      await addDoc(collection(db, "contact_inquiries"), {
-        ...formData,
-        createdAt: serverTimestamp(),
+      if (db) {
+        await addDoc(collection(db, "contact_inquiries"), {
+          ...formData,
+          email: trimmedEmail,
+          createdAt: serverTimestamp(),
+        });
+      } else {
+        const subject = encodeURIComponent(`[PrepX Inquiry] ${formData.service} - ${formData.name}`);
+        const body = encodeURIComponent(
+          `Name: ${formData.name}\nEmail: ${trimmedEmail}\nPhone: ${formData.phone || "N/A"}\nService: ${formData.service}\nTimeline: ${formData.timeline}\n\n${formData.message}`
+        );
+        window.location.href = `mailto:hello@prepxinfotech.com?subject=${subject}&body=${body}`;
+      }
+      setSubmittedSuccess(true);
+      void showSuccessAlert(
+        "Enquiry Submitted!",
+        "Thank you for contacting PREPX INFOTECH. Our engineering lead will respond within one business day."
+      );
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        service: "Custom Software Development",
+        timeline: "1–2 Months",
+        message: "",
       });
-      toast({
-        title: "Inquiry received",
-        description: "A member of our team will respond within one business day.",
-      });
-      setFormData({ name: "", email: "", service: "General Inquiry", message: "" });
     } catch (error) {
       console.error("Error adding document: ", error);
-      toast({
-        title: "Submission Failed",
-        description: "There was an error sending your message. Please try again later.",
-        variant: "destructive"
-      });
+      void showErrorAlert(
+        "Submission Failed",
+        "Please try again or contact us directly at hello@prepxinfotech.com / +91 95040 07442."
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="bg-surface py-24 px-6 lg:px-24 border-y border-border relative overflow-hidden">
-      {/* Decorative gradient blur */}
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
-          <div className="animate-fade-in-up">
-            <h2 className="font-display text-3xl md:text-5xl font-bold mb-8 leading-tight text-foreground">
-              Ready to scale your <span className="text-primary relative inline-block">
-                technology stack?
-                <svg className="absolute w-full h-3 -bottom-1 left-0 text-primary/20" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" strokeWidth="4"/></svg>
-              </span>
+    <section id="contact" className="relative bg-[#111318] py-16 lg:py-24 px-6 border-t border-white/[0.08] overflow-x-clip">
+      <div className="container mx-auto relative z-10 px-0">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <RevealBlock className="lg:col-span-5 min-w-0">
+            <p className="text-xs font-mono font-medium uppercase tracking-[0.16em] text-[#A78BFA] mb-2.5">
+              Business Enquiry &amp; Technical Consultation
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold mb-4 leading-tight text-[#F2F2F2]">
+              Request a Technical Scope or Hire Developers
             </h2>
-            <p className="text-muted-foreground mb-12 text-lg leading-relaxed">
-              Consult with our engineering team about your product roadmap. Whether you need a dedicated team or a turnkey MVP, we're here to help.
+            <p className="text-[#9296A3] mb-8 text-sm sm:text-base leading-relaxed">
+              Speak directly with PREPX INFOTECH PRIVATE LIMITED. Share your software specifications, ERP needs, or developer hiring plan to receive a structured response within one business day.
             </p>
 
-            <div className="space-y-6">
-              <a href="mailto:hello@prepxinfotech.com" className="flex items-center gap-5 group p-4 rounded-xl hover:bg-white hover:shadow-soft-md transition-all border border-transparent hover:border-border">
-                <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors shadow-sm">
-                  <Mail className="w-5 h-5" />
+            <div className="rounded-xl border border-white/[0.08] bg-[#0C0E13] overflow-hidden divide-y divide-white/[0.07]">
+              <a
+                href="mailto:hello@prepxinfotech.com"
+                className="flex items-center gap-4 group p-4 hover:bg-white/[0.025] transition-colors min-w-0"
+              >
+                <div className="w-10 h-10 rounded-md bg-[#1B1D24] border border-white/[0.08] text-[#A78BFA] flex items-center justify-center shrink-0 group-hover:border-[#A78BFA]/45 transition-colors">
+                  <Mail className="w-4 h-4" />
                 </div>
-                <span className="text-lg font-medium text-foreground">hello@prepxinfotech.com</span>
-              </a>
-              <a href="tel:+919504007442" className="flex items-center gap-5 group p-4 rounded-xl hover:bg-white hover:shadow-soft-md transition-all border border-transparent hover:border-border">
-                <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors shadow-sm">
-                  <Phone className="w-5 h-5" />
+                <div className="min-w-0 flex-1">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#6B7080]">Official Email</div>
+                  <div className="text-sm font-semibold text-[#F2F2F2] break-all sm:break-normal">
+                    hello@prepxinfotech.com
+                  </div>
                 </div>
-                <span className="text-lg font-medium text-foreground">+91 95040 07442</span>
               </a>
+
+              <a
+                href="tel:+919504007442"
+                className="flex items-center gap-4 group p-4 hover:bg-white/[0.025] transition-colors min-w-0"
+              >
+                <div className="w-10 h-10 rounded-md bg-[#1B1D24] border border-white/[0.08] text-[#A78BFA] flex items-center justify-center shrink-0 group-hover:border-[#A78BFA]/45 transition-colors">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#6B7080]">Phone &amp; WhatsApp</div>
+                  <div className="text-sm font-semibold text-[#F2F2F2] font-mono tabular-nums">
+                    +91 95040 07442
+                  </div>
+                </div>
+              </a>
+
               <a
                 href="https://www.linkedin.com/company/prepxinfotech"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-5 group p-4 rounded-xl hover:bg-white hover:shadow-soft-md transition-all border border-transparent hover:border-border"
+                className="flex items-center gap-4 group p-4 hover:bg-white/[0.025] transition-colors min-w-0"
               >
-                <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors shadow-sm">
-                  <Linkedin className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-md bg-[#1B1D24] border border-white/[0.08] text-[#A78BFA] flex items-center justify-center shrink-0 group-hover:border-[#A78BFA]/45 transition-colors">
+                  <Linkedin className="w-4 h-4" />
                 </div>
-                <span className="text-lg font-medium text-foreground">linkedin.com/company/prepxinfotech</span>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#6B7080]">LinkedIn</div>
+                  <div className="text-sm font-semibold text-[#F2F2F2] truncate">
+                    linkedin.com/company/prepxinfotech
+                  </div>
+                </div>
               </a>
-            </div>
-          </div>
 
-          <div className="animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-            <form onSubmit={handleSubmit} className="bg-white/80 backdrop-blur-xl border border-border/60 p-8 md:p-10 space-y-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-2xl relative">
-              <div className="absolute inset-0 bg-gradient-to-b from-white/40 to-transparent pointer-events-none rounded-2xl" />
-              
-              <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Full Name</label>
+              <div className="flex items-center gap-4 p-4 min-w-0">
+                <div className="w-10 h-10 rounded-md bg-[#1B1D24] border border-white/[0.08] text-[#A78BFA] flex items-center justify-center shrink-0">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#6B7080]">Registered Delivery Hubs</div>
+                  <div className="text-sm font-semibold text-[#F2F2F2]">
+                    Patna &amp; Chapra, Bihar · Pan-India &amp; Global Delivery
+                  </div>
+                </div>
+              </div>
+            </div>
+          </RevealBlock>
+
+          <RevealBlock delay={0.06} className="lg:col-span-7 min-w-0">
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-xl border border-white/[0.09] bg-[#0C0E13] p-7 sm:p-9 space-y-5 shadow-soft-xl"
+            >
+              {submittedSuccess && (
+                <div className="p-4 rounded-md border border-[#22D3EE]/35 bg-[#22D3EE]/[0.07] text-sm text-[#F2F2F2] flex items-start gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#22D3EE] shrink-0 mt-0.5" />
+                  <span>
+                    Thank you. Your project enquiry has been logged and assigned to an engineering lead.
+                  </span>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-[#D1D4DD] block">Full Name *</label>
                   <input
                     required
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-surface border border-border/80 text-foreground px-4 py-3.5 rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
-                    placeholder="John Doe"
+                    className="w-full bg-[#08090D] border border-white/[0.12] text-[#F2F2F2] placeholder:text-[#6B7080] px-4 py-2.5 rounded-md focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 outline-none transition-colors text-sm"
+                    placeholder="Rajesh Kumar"
                     disabled={isSubmitting}
                   />
                 </div>
-                <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Email Address</label>
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-[#D1D4DD] block">Work Email *</label>
                   <input
                     required
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-surface border border-border/80 text-foreground px-4 py-3.5 rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
-                    placeholder="john@company.com"
+                    className="w-full bg-[#08090D] border border-white/[0.12] text-[#F2F2F2] placeholder:text-[#6B7080] px-4 py-2.5 rounded-md focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 outline-none transition-colors text-sm"
+                    placeholder="name@company.in"
                     disabled={isSubmitting}
                   />
                 </div>
               </div>
-              <div className="space-y-2 relative z-10">
-                <label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Subject / Reason</label>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-[#D1D4DD] block">Phone / WhatsApp</label>
+                  <input
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="w-full bg-[#08090D] border border-white/[0.12] text-[#F2F2F2] placeholder:text-[#6B7080] px-4 py-2.5 rounded-md focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 outline-none transition-colors text-sm"
+                    placeholder="+91 98..."
+                    disabled={isSubmitting}
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-[#D1D4DD] block">Target Timeline</label>
+                  <select
+                    value={formData.timeline}
+                    onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
+                    className="w-full bg-[#08090D] border border-white/[0.12] text-[#F2F2F2] px-4 py-2.5 rounded-md focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 outline-none transition-colors text-sm"
+                    disabled={isSubmitting}
+                  >
+                    {timelineOptions.map((opt) => (
+                      <option key={opt} value={opt} className="bg-[#111318] text-[#F2F2F2]">
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-[#D1D4DD] block">Service / Solution Needed</label>
                 <select
                   value={formData.service}
                   onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                  className="w-full bg-surface border border-border/80 text-foreground px-4 py-3.5 rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all appearance-none"
+                  className="w-full bg-[#08090D] border border-white/[0.12] text-[#F2F2F2] px-4 py-2.5 rounded-md focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 outline-none transition-colors text-sm"
                   disabled={isSubmitting}
                 >
-                  {["General Inquiry", "Hire Developers", "MVP Development", "Staff Augmentation", "Mobile App Development", "Partnership", "Careers"].map((o) => (
-                    <option key={o} className="bg-background text-foreground">{o}</option>
+                  {serviceOptions.map((o) => (
+                    <option key={o} value={o} className="bg-[#111318] text-[#F2F2F2]">
+                      {o}
+                    </option>
                   ))}
                 </select>
               </div>
-              <div className="space-y-2 relative z-10">
-                <label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Message</label>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-[#D1D4DD] block">Requirement Summary *</label>
                 <textarea
                   required
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-surface border border-border/80 text-foreground px-4 py-3.5 rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"
-                  placeholder="Tell us about your project..."
+                  className="w-full bg-[#08090D] border border-white/[0.12] text-[#F2F2F2] placeholder:text-[#6B7080] px-4 py-2.5 rounded-md focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 outline-none transition-colors resize-none text-sm"
+                  placeholder="Briefly describe your workflow, user roles, mobile platforms, or developer hiring requirement..."
                   disabled={isSubmitting}
                 />
               </div>
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full bg-primary text-white py-4 font-bold uppercase tracking-widest hover:bg-primary/90 hover:-translate-y-0.5 shadow-md hover:shadow-lg transition-all rounded-lg relative z-10 disabled:opacity-70 disabled:hover:translate-y-0 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-              >
-                {isSubmitting ? (
-                  <>
-                    <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    Sending...
-                  </>
-                ) : (
-                  "Submit Inquiry"
-                )}
-              </button>
+
+              <MagneticButton className="w-full" strength={0.08}>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full btn-primary-light py-3 font-semibold text-sm rounded-md disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 group"
+                >
+                  <span>{isSubmitting ? "Submitting..." : "Submit Business Enquiry"}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </button>
+              </MagneticButton>
             </form>
-          </div>
+          </RevealBlock>
         </div>
       </div>
     </section>

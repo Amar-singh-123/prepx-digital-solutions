@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Layout from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
+import { SEO } from "@/components/SEO";
 import FinalCTASection from "@/components/FinalCTASection";
+import { RevealBlock, TiltCard } from "@/components/MotionPrimitives";
 
 const process = [
   { n: "01", title: "Discovery & Scoping", desc: "Define the core problem and must-have features." },
@@ -20,82 +23,102 @@ const tiers = [
 
 const reasons = [
   "Fixed-scope, fixed-timeline delivery",
-  "Founder-friendly pricing",
+  "Founder-friendly milestones",
   "Built-in product thinking — we build our own SaaS too",
   "Post-MVP scaling support",
 ];
 
 const MVPDevelopment = () => (
   <Layout>
+    <SEO
+      title="MVP Development Company India | Launch in 6–8 Weeks | PREPX INFOTECH"
+      description="Build and launch your startup MVP in 6–8 weeks with PREPX INFOTECH. Fixed-scope agile sprints covering UI/UX, mobile, web, and cloud deployment."
+      canonical="https://www.prepxinfotech.com/mvp-development"
+    />
     <PageHeader
       eyebrow="MVP & Startup Product Development"
       title="From Idea to MVP in as little as"
       highlight="6–8 Weeks"
       description="We help founders validate ideas fast with lean, scalable MVPs — without burning your entire runway."
+      breadcrumb="MVP Development"
     />
 
-    <section className="py-24 px-6 lg:px-24 bg-background">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-14">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">Our MVP Process</h2>
-          <div className="w-20 h-1.5 bg-primary mt-5" />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
+    <section className="py-16 md:py-20 px-6 bg-[#111318] border-b border-white/[0.08]">
+      <div className="container mx-auto">
+        <RevealBlock className="mb-10 pb-4 border-b border-white/[0.08]">
+          <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#A78BFA] font-semibold mb-1.5">
+            Sprint Execution
+          </p>
+          <h2 className="font-display text-3xl font-bold text-white">Our MVP Process</h2>
+        </RevealBlock>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {process.map((p) => (
-            <div key={p.n} className="bg-surface p-8">
-              <div className="text-2xl font-display font-bold text-primary mb-3">{p.n}</div>
-              <h3 className="font-display text-lg font-bold text-foreground mb-2">{p.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
-            </div>
+            <TiltCard key={p.n} maxTilt={3} className="h-full">
+              <div className="h-full glass-card rounded-lg p-8">
+                <div className="text-xs font-mono font-bold text-[#A78BFA] mb-3 tabular-nums">
+                  {p.n} · Stage
+                </div>
+                <h3 className="font-display text-lg font-bold text-white mb-2">{p.title}</h3>
+                <p className="text-sm text-[#9296A3] leading-relaxed">{p.desc}</p>
+              </div>
+            </TiltCard>
           ))}
         </div>
       </div>
     </section>
 
-    <section className="py-24 px-6 lg:px-24 bg-surface">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-14">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">MVP Packages</h2>
-          <div className="w-20 h-1.5 bg-primary mt-5" />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-1">
+    <section className="py-16 md:py-20 px-6 bg-[#08090D] border-b border-white/[0.08]">
+      <div className="container mx-auto">
+        <RevealBlock className="mb-10 pb-4 border-b border-white/[0.08]">
+          <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#A78BFA] font-semibold mb-1.5">
+            Scope Tiers
+          </p>
+          <h2 className="font-display text-3xl font-bold text-white">MVP Packages</h2>
+        </RevealBlock>
+        <div className="gradient-border-box glass-panel grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.08] overflow-hidden">
           {tiers.map((t) => (
-            <div key={t.name} className="bg-card p-10">
-              <h3 className="font-display text-2xl font-bold text-foreground mb-3">{t.name}</h3>
-              <div className="text-xs uppercase tracking-widest text-primary font-semibold mb-3 font-display">
+            <div key={t.name} className="p-8">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#A78BFA] font-semibold mb-3">
                 {t.time}
               </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">Best for: {t.best}</p>
+              <h3 className="font-display text-2xl font-bold text-white mb-3">{t.name}</h3>
+              <p className="text-sm text-[#9296A3] leading-relaxed">Best for: {t.best}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <section className="py-24 px-6 lg:px-24 bg-surface border-y border-border">
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-        <div>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6 leading-tight text-foreground">
-            Why startups choose <span className="text-primary">PrepX</span>
+    <section className="py-16 md:py-20 px-6 bg-[#111318] border-b border-white/[0.08]">
+      <div className="container mx-auto grid lg:grid-cols-2 gap-12 lg:gap-14 items-center">
+        <RevealBlock>
+          <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#A78BFA] font-semibold mb-3">
+            Built For Founders
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-4 leading-tight text-white">
+            Why startups choose <span className="text-gradient-accent">PREPX</span>
           </h2>
-          <p className="text-muted-foreground mb-8 leading-relaxed">
+          <p className="text-[#9296A3] mb-8 leading-relaxed">
             We bring engineering discipline and product instincts to every founder we work with.
           </p>
           <Link
             to="/contact"
-            className="inline-block bg-primary text-white hover:bg-primary/90 px-8 py-4 font-semibold text-sm uppercase tracking-wider transition-all"
+            className="btn-primary-light inline-flex items-center gap-2 px-7 py-3.5 rounded-md font-semibold text-sm"
           >
-            Book a Free MVP Scoping Call
+            <span>Book a Free MVP Scoping Call</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
-        </div>
-        <ul className="space-y-4">
-          {reasons.map((b) => (
-            <li key={b} className="flex gap-4 p-5 bg-background border border-border border-l-2 border-l-primary shadow-sm">
-              <span className="text-primary font-bold">→</span>
-              <span className="text-foreground">{b}</span>
-            </li>
-          ))}
-        </ul>
+        </RevealBlock>
+        <RevealBlock delay={0.06}>
+          <ul className="gradient-border-box glass-panel divide-y divide-white/[0.08] px-6">
+            {reasons.map((b) => (
+              <li key={b} className="flex items-center gap-3 py-4 text-sm md:text-base text-[#D1D4DD] font-medium">
+                <CheckCircle2 className="w-4 h-4 text-[#A78BFA] shrink-0" />
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </RevealBlock>
       </div>
     </section>
 

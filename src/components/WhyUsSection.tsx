@@ -1,64 +1,72 @@
 import { Link } from "react-router-dom";
-import { Zap, Smartphone, RefreshCw, Layers, Target, UserCheck, ArrowRight } from "lucide-react";
-
-const points = [
-  { icon: Zap, title: "Speed Without Sacrifice", desc: "Agile delivery. Weekly sprint demos. No slow waterfall." },
-  { icon: Smartphone, title: "Mobile-First, Always", desc: "Android + iOS + cross-platform. We live in the mobile layer." },
-  { icon: RefreshCw, title: "Flexible Engagement Models", desc: "Dedicated teams, hourly devs, project-based — you choose." },
-  { icon: Layers, title: "Full-Stack Under One Roof", desc: "UI/UX → Backend → DevOps → QA. Zero vendor juggling." },
-  { icon: Target, title: "Product Thinkers, Not Just Coders", desc: "We run our own SaaS products. We understand product-market fit." },
-  { icon: UserCheck, title: "Dedicated PM on Every Engagement", desc: "One point of contact. Transparent Jira/Notion boards. Weekly calls." },
-];
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { whyChoosePrepx6 } from "@/data/corporate";
+import { RevealBlock } from "@/components/MotionPrimitives";
 
 const WhyUsSection = () => {
   return (
-    <section id="why-us" className="py-24 px-6 lg:px-24 bg-background relative overflow-hidden">
-      {/* Subtle background texture */}
-      <div className="absolute inset-0 dot-grid opacity-20 pointer-events-none" />
-      
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 relative z-10">
-        
-        {/* Left Column */}
-        <div className="animate-fade-in-up">
-          <div className="sticky top-32">
-            <h2 className="font-display text-4xl md:text-5xl font-bold mb-8 text-ink leading-tight">
-              Why 50+ Teams Choose <br/>PrepX to Build Their Products
-            </h2>
-            <p className="text-muted-foreground text-lg leading-relaxed mb-10 max-w-md">
-              We combine the speed of a startup studio, the reliability of an enterprise partner, and the product-thinking of a founder — all in one team.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link to="/portfolio" className="inline-flex items-center text-primary font-semibold text-sm uppercase tracking-wider hover:underline">
-                See Our Work <ArrowRight size={16} className="ml-1" />
-              </Link>
-              <span className="text-border">|</span>
-              <Link to="/about" className="inline-flex items-center text-ink font-semibold text-sm uppercase tracking-wider hover:text-primary transition-colors">
-                Meet the Team <ArrowRight size={16} className="ml-1" />
-              </Link>
+    <section id="why-us" className="relative py-16 lg:py-24 px-6 bg-[#111318] border-b border-white/[0.08] overflow-hidden">
+      <div className="container mx-auto relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <RevealBlock className="lg:col-span-5 lg:sticky lg:top-28">
+          <p className="text-xs font-mono font-medium uppercase tracking-[0.16em] text-[#A78BFA] mb-3">
+            Why Choose PREPX INFOTECH
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold mb-5 text-[#F2F2F2] leading-tight">
+            Engineering Reliability Built for Daily Operations
+          </h2>
+          <p className="text-[#9296A3] text-sm sm:text-base leading-relaxed mb-7">
+            Enterprise software creates value only when office staff, school administrators, hospital receptionists, and field officers can operate it every day without technical friction.
+          </p>
+
+          <div className="border-t border-b border-white/[0.08] py-5 mb-7 space-y-2.5">
+            <div className="flex items-center gap-2.5 text-xs font-medium text-[#D1D4DD]">
+              <CheckCircle2 className="w-4 h-4 text-[#A78BFA] shrink-0" />
+              <span>100% Source Code &amp; Cloud Ownership</span>
+            </div>
+            <div className="flex items-center gap-2.5 text-xs font-medium text-[#D1D4DD]">
+              <CheckCircle2 className="w-4 h-4 text-[#A78BFA] shrink-0" />
+              <span>Weekly Staging Builds &amp; Direct Developer Access</span>
+            </div>
+            <div className="flex items-center gap-2.5 text-xs font-medium text-[#D1D4DD]">
+              <CheckCircle2 className="w-4 h-4 text-[#A78BFA] shrink-0" />
+              <span>Long-Term SLA Maintenance &amp; OS Upgrades</span>
             </div>
           </div>
-        </div>
 
-        {/* Right Column: 6 Features */}
-        <div className="space-y-4">
-          {points.map((p, i) => {
-            const Icon = p.icon;
-            return (
-              <div 
-                key={p.title} 
-                className="bg-white/90 backdrop-blur-sm p-6 rounded-2xl card-3d border border-border/50 hover:border-primary/30 flex items-start gap-5 animate-fade-in-up group"
-                style={{ animationDelay: `${i * 100}ms` }}
-              >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 text-primary flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-sm border border-primary/10">
-                  <Icon className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-ink mb-2">{p.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
-                </div>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link
+              to="/portfolio"
+              className="group inline-flex items-center gap-2 text-[#F2F2F2] hover:text-[#A78BFA] font-semibold text-sm transition-colors"
+            >
+              <span>Review Portfolio &amp; Systems</span>
+              <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+            <Link
+              to="/about"
+              className="group inline-flex items-center gap-2 text-[#9296A3] font-medium text-sm hover:text-[#F2F2F2] transition-colors"
+            >
+              <span>Company Overview</span>
+              <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+        </RevealBlock>
+
+        {/* Open Hairline-Divided Editorial Ledger */}
+        <div className="lg:col-span-7 border-t border-white/[0.08] divide-y divide-white/[0.08]">
+          {whyChoosePrepx6.map((p) => (
+            <div
+              key={p.num}
+              className="py-6 sm:py-7 grid sm:grid-cols-12 gap-3 sm:gap-5 items-baseline hover:bg-white/[0.015] -mx-3 px-3 rounded transition-colors"
+            >
+              <div className="sm:col-span-2 font-mono text-sm font-medium text-[#A78BFA] tabular-nums">
+                {p.num}
               </div>
-            )
-          })}
+              <div className="sm:col-span-10">
+                <h3 className="font-display text-lg font-bold text-[#F2F2F2] mb-1.5">{p.title}</h3>
+                <p className="text-sm text-[#9296A3] leading-relaxed">{p.desc}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

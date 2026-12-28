@@ -1,42 +1,51 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { RevealBlock } from "@/components/MotionPrimitives";
+import MagneticButton from "@/components/MagneticButton";
 
 const FinalCTASection = () => (
-  <section className="relative py-32 px-6 lg:px-24 overflow-hidden bg-ink text-white">
-    {/* Decorative background shapes */}
-    <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-ink to-ink" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent opacity-60 mix-blend-screen pointer-events-none" />
-      <div className="absolute -top-[20%] -right-[10%] w-[60%] h-[150%] bg-primary/20 rotate-12 transform-gpu blur-[120px] rounded-full" />
-      <div className="absolute -bottom-[20%] -left-[10%] w-[60%] h-[150%] bg-primary/10 -rotate-12 transform-gpu blur-[120px] rounded-full" />
-      <div className="absolute inset-0 dot-grid opacity-10" />
-    </div>
-
-    <div className="container relative z-10 max-w-4xl mx-auto text-center animate-fade-in-up">
-      <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white font-semibold text-xs tracking-wider uppercase mb-8 shadow-[0_0_15px_rgba(255,255,255,0.1)]">
-        Start Your Project
-      </span>
-      <h2 className="font-display text-4xl md:text-5xl lg:text-7xl font-bold mb-8 leading-[1.1] tracking-tight text-white drop-shadow-md">
-        Have a Project in Mind? <br/>Let's Build It Together.
-      </h2>
-      <p className="text-white/80 text-lg md:text-xl mb-12 max-w-2xl mx-auto font-light leading-relaxed">
-        Tell us about your product, team, or idea. We respond within one business day with a free consultation and actionable roadmap.
-      </p>
-      <div className="flex flex-col sm:flex-row gap-4 justify-center">
-        <Link
-          to="/contact"
-          className="bg-primary text-white hover:bg-primary/90 hover:-translate-y-1 hover:shadow-glow px-8 py-4 font-bold text-sm uppercase tracking-wider transition-all duration-300 rounded-xl flex items-center justify-center gap-2 border border-primary/50"
-        >
-          Get a Free Consultation <ArrowRight size={18} />
-        </Link>
-        <Link
-          to="/portfolio"
-          className="bg-white/10 backdrop-blur-sm border border-white/30 text-white hover:bg-white/20 hover:border-white/50 px-8 py-4 font-bold text-sm uppercase tracking-wider transition-all duration-300 rounded-xl flex items-center justify-center"
-        >
-          View Our Work
-        </Link>
+  <section className="py-16 lg:py-24 px-6 bg-[#08090D] relative overflow-hidden">
+    <div className="pointer-events-none absolute inset-0 cyber-grid-fine opacity-45" aria-hidden="true" />
+    <div
+      className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[240px] rounded-full bg-gradient-to-r from-[#6366F1]/10 via-[#A78BFA]/10 to-transparent blur-3xl animate-ambient-drift"
+      aria-hidden="true"
+    />
+    <RevealBlock className="container max-w-5xl mx-auto relative z-10">
+      <div className="gradient-border-box p-8 md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8 backdrop-blur-xl overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 w-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#A78BFA]/60 to-transparent animate-scan-beam"
+        />
+        <div className="max-w-xl">
+          <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#A78BFA] mb-2.5 font-medium">
+            Project Consultation &amp; Proposals
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3 leading-[1.18] tracking-tight text-[#F2F2F2]">
+            Build your next software platform, mobile app, or dedicated team
+          </h2>
+          <p className="text-[#9296A3] text-sm md:text-base leading-relaxed">
+            Connect directly with PREPX INFOTECH PRIVATE LIMITED. Our engineering leads share clear architecture scope, milestones, and hiring options within one business day.
+          </p>
+        </div>
+        <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3.5 shrink-0">
+          <MagneticButton>
+            <Link
+              to="/contact"
+              className="btn-accent-purple px-6 py-3.5 font-semibold text-sm rounded-md inline-flex items-center justify-center gap-2 whitespace-nowrap group"
+            >
+              <span>Request Project Quote</span>
+              <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+          </MagneticButton>
+          <Link
+            to="/engagement-models"
+            className="btn-secondary-dark px-6 py-3.5 font-semibold text-sm rounded-md inline-flex items-center justify-center whitespace-nowrap"
+          >
+            View Engagement Models
+          </Link>
+        </div>
       </div>
-    </div>
+    </RevealBlock>
   </section>
 );
 

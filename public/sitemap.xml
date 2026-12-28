@@ -1,13 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.prepxinfotech.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.prepxinfotech.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.prepxinfotech.com/services</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.prepxinfotech.com/industries</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.prepxinfotech.com/portfolio</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.prepxinfotech.com/hire-developers</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.prepxinfotech.com/mvp-development</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.prepxinfotech.com/products</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.prepxinfotech.com/careers</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.prepxinfotech.com/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.prepxinfotech.com/about</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/services</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/solutions</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/engagement-models</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Core Service SEO Pages -->
+  <url><loc>https://www.prepxinfotech.com/custom-software-development</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/website-development</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/web-application-development</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/mobile-app-development</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/android-application-development</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/ios-application-development</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/flutter-app-development</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/react-and-backend-development</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/erp-development</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/school-management-software</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/hospital-management-software</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/hrms-software</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/api-development</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/saas-development</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/maintenance-and-support</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/staff-augmentation</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/hire-developers</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/mvp-development</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Live PREPX INFOTECH Portfolio & Case Studies -->
+  <url><loc>https://www.prepxinfotech.com/portfolio</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/portfolio/nepconnect</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/portfolio/chiku-cab-taxi-booking-application</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/portfolio/shalini-cabs-cab-booking-ride-management-app</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/portfolio/ms-university</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/portfolio/giftaras</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/portfolio/liquor-manager</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/portfolio/jabmu-zoo</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/portfolio/educonnect-lms</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/portfolio/schoolsync-mobile</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/portfolio/marketpulse-dashboard</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/portfolio/travelnest-platform</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/portfolio/growthengine-seo</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/portfolio/cloudops-automation</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- Products & Industries -->
+  <url><loc>https://www.prepxinfotech.com/products</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/products/coaching</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/products/school</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/products/restaurant</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/industries</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- Regional Location SEO Pages -->
+  <url><loc>https://www.prepxinfotech.com/software-development-company-in-bihar</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.prepxinfotech.com/software-development-company-in-noida</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/software-development-company-in-lucknow</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/software-development-company-in-kolkata</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Blog & Guides -->
+  <url><loc>https://www.prepxinfotech.com/blog</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/blog/app-development-cost-in-india</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/blog/how-to-choose-software-development-company</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/blog/school-erp-software-benefits</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.prepxinfotech.com/blog/flutter-vs-native-android-development</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- Company & Legal -->
+  <url><loc>https://www.prepxinfotech.com/careers</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.prepxinfotech.com/contact</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.prepxinfotech.com/privacy-policy</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://www.prepxinfotech.com/terms-and-conditions</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

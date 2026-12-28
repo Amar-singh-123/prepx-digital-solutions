@@ -1,98 +1,140 @@
-import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Layout from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
+import { SEO } from "@/components/SEO";
 import TechStackSection from "@/components/TechStackSection";
 import FinalCTASection from "@/components/FinalCTASection";
-import { collection, getDocs, query, orderBy } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { RevealBlock, TiltCard } from "@/components/MotionPrimitives";
+import { useServiceCategories } from "@/hooks/useFirestoreCatalog";
+import { coreServices14 } from "@/data/corporate";
 
-type ServiceItem = {
-  title: string;
-  desc: string;
-};
-
-type ServiceCategory = {
-  id?: string;
-  label: string;
-  items: ServiceItem[];
-  order: number;
+const resolveServicePath = (link?: string, title?: string): string => {
+  if (link) return link;
+  if (!title) return "/contact";
+  const slug = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `/services/${slug}`;
 };
 
 const Services = () => {
-  const [categories, setCategories] = useState<ServiceCategory[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data: categories = [] } = useServiceCategories();
 
-  useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const q = query(collection(db, "service_categories"), orderBy("order", "asc"));
-        const querySnapshot = await getDocs(q);
-        const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as ServiceCategory[];
-        setCategories(data);
-      } catch (error) {
-        console.error("Error fetching service categories:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCategories();
-  }, []);
   return (
     <Layout>
+      <SEO
+        title="Software, Mobile App & ERP Development Services | PREPX INFOTECH"
+        description="Explore all 14 core software engineering services from PREPX INFOTECH: custom software, web & mobile apps, Flutter, ERP, School & Hospital management, HRMS, APIs, SaaS, and SLA support."
+        canonical="https://www.prepxinfotech.com/services"
+      />
       <PageHeader
-        eyebrow="Services Overview"
-        title="From idea to launch —"
-        highlight="and beyond"
-        description="Explore the full range of services PrepX Infotech offers to help you build, scale, and modernize your software."
+        eyebrow="Services Directory"
+        title="From MVPs and mobile apps to"
+        highlight="enterprise platforms"
+        description="Explore all 14 core software engineering, web, mobile, ERP, and dedicated developer services delivered by PREPX INFOTECH PRIVATE LIMITED."
+        breadcrumb="Services"
       />
 
-      <section className="py-20 px-6 lg:px-24 bg-background">
-        <div className="max-w-7xl mx-auto space-y-20">
-          {loading ? (
-            <div className="space-y-20">
-              {[1, 2, 3].map(i => (
-                <div key={i} className="animate-pulse">
-                  <div className="mb-10">
-                    <div className="h-8 bg-muted rounded w-64 mb-4"></div>
-                    <div className="w-16 h-1 bg-muted mt-4"></div>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
-                    {[1, 2, 3, 4].map(j => (
-                      <div key={j} className="bg-surface p-8 border border-border/50">
-                        <div className="h-3 w-8 bg-muted rounded mb-4"></div>
-                        <div className="h-5 w-48 bg-muted rounded mb-3"></div>
-                        <div className="h-3 w-full bg-muted rounded mb-2"></div>
-                        <div className="h-3 w-5/6 bg-muted rounded"></div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
+      {/* 14 Core Services Complete Directory */}
+      <section className="py-16 lg:py-20 px-6 bg-[#111318] border-b border-white/[0.08]">
+        <div className="container mx-auto">
+          <RevealBlock className="mb-10 pb-4 border-b border-white/[0.08] flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#A78BFA] block mb-1.5">
+                Core Capabilities ({coreServices14.length})
+              </span>
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                Complete Engineering Services Directory
+              </h2>
             </div>
-          ) : (
-            categories.map((cat) => (
-              <div key={cat.label}>
-                <div className="mb-10">
-                  <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">{cat.label}</h2>
-                  <div className="w-16 h-1 bg-primary mt-4" />
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
-                  {cat.items?.map((s, i) => (
-                    <div key={s.title} className="bg-surface p-8">
-                      <div className="text-xs uppercase tracking-widest text-primary font-semibold mb-3 font-display">
-                        {String(i + 1).padStart(2, "0")}
-                      </div>
-                      <h3 className="font-display text-lg font-bold text-foreground mb-2">{s.title}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+            <Link to="/contact" className="text-sm font-semibold text-[#C7CAD3] hover:text-[#F2F2F2]">
+              Request Custom Scope →
+            </Link>
+          </RevealBlock>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {coreServices14.map((svc) => (
+              <TiltCard key={svc.num} maxTilt={3} className="h-full">
+                <Link
+                  to={svc.slug}
+                  className="group h-full glass-card rounded-lg p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#A78BFA] font-semibold tabular-nums">
+                        {svc.num} · {svc.category}
+                      </span>
+                      <ArrowUpRight className="w-4 h-4 text-[#6B7080] group-hover:text-[#A78BFA] transition-colors shrink-0" />
                     </div>
+                    <h3 className="font-display text-lg font-bold text-white mb-2 group-hover:text-white transition-colors">
+                      {svc.title}
+                    </h3>
+                    <p className="text-sm text-[#9296A3] leading-relaxed mb-5">{svc.shortDesc}</p>
+                  </div>
+                  <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs gap-2">
+                    <span className="font-mono text-[#6B7080] truncate">{svc.deliverable}</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#C7CAD3] group-hover:text-[#A78BFA] shrink-0">
+                      <span>Details</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              </TiltCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Firestore Practice Groups */}
+      {categories.length > 0 && (
+        <section className="py-16 lg:py-20 px-6 bg-[#08090D] border-b border-white/[0.08]">
+          <div className="container mx-auto space-y-14">
+            {categories.map((cat, catIdx) => (
+              <div key={cat.id || cat.label}>
+                <RevealBlock className="mb-8 pb-4 border-b border-white/[0.08] flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#A78BFA] block mb-1.5">
+                      Practice {String(catIdx + 1).padStart(2, "0")}
+                    </span>
+                    <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                      {cat.label}
+                    </h2>
+                  </div>
+                  <span className="text-xs font-mono text-[#9296A3] tabular-nums">
+                    {cat.items?.length || 0} Capabilities
+                  </span>
+                </RevealBlock>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {cat.items?.map((s, i) => (
+                    <Link
+                      key={s.title}
+                      to={resolveServicePath(s.link, s.title)}
+                      className="group glass-card rounded-lg p-7 flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="text-xs uppercase tracking-wider text-[#A78BFA] font-semibold mb-3 font-mono tabular-nums">
+                          {String(i + 1).padStart(2, "0")} · Service
+                        </div>
+                        <h3 className="font-display text-lg font-bold text-white mb-2.5 group-hover:text-white transition-colors">
+                          {s.title}
+                        </h3>
+                        <p className="text-sm text-[#9296A3] leading-relaxed mb-6">{s.desc}</p>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C7CAD3] group-hover:text-[#A78BFA] transition-colors">
+                        <span>Explore Service Details</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                      </span>
+                    </Link>
                   ))}
                 </div>
               </div>
-            ))
-          )}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      )}
 
       <TechStackSection />
       <FinalCTASection />

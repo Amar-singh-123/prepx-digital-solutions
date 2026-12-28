@@ -1,86 +1,62 @@
-import { useState, useEffect } from "react";
-import { collection, getDocs, query, orderBy } from "firebase/firestore";
-import { db } from "@/lib/firebase";
-
-type TechStackGroup = {
-  id?: string;
-  label: string;
-  items: string[];
-  order: number;
-};
+import { corporateTechStackCategories } from "@/data/corporate";
+import { useTechStacks } from "@/hooks/useFirestoreCatalog";
+import { RevealBlock } from "@/components/MotionPrimitives";
 
 const TechStackSection = () => {
-  const [groups, setGroups] = useState<TechStackGroup[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data: liveGroups = [] } = useTechStacks();
 
-  useEffect(() => {
-    const fetchTechStacks = async () => {
-      try {
-        const q = query(collection(db, "tech_stacks"), orderBy("order", "asc"));
-        const querySnapshot = await getDocs(q);
-        const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as TechStackGroup[];
-        setGroups(data);
-      } catch (error) {
-        console.error("Error fetching tech stacks:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const baseLabels = new Set(corporateTechStackCategories.map((c) => c.label.toLowerCase()));
+  const extraLive = liveGroups.filter(
+    (g) => !baseLabels.has((g.label || "").toLowerCase()) && g.items && g.items.length > 0
+  );
+  const displayGroups = [...corporateTechStackCategories, ...extraLive].slice(0, 6);
 
-    fetchTechStacks();
-  }, []);
   return (
-    <section className="py-24 px-6 lg:px-24 bg-surface border-y border-border">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-16 max-w-3xl text-center mx-auto">
-          <span className="inline-block px-3 py-1 rounded-full bg-white border border-border text-primary font-semibold text-xs tracking-widest uppercase mb-4">
-            Tech Stack
-          </span>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6 text-ink">
-            Technologies We Master
-          </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            We are framework-agnostic and pick the stack that fits your product, team, and operating environment.
-          </p>
-        </div>
+    <section id="technologies" className="relative py-16 lg:py-24 px-6 bg-[#111318] border-b border-white/[0.08] overflow-hidden">
+      <div className="container mx-auto relative z-10">
+        <RevealBlock className="grid lg:grid-cols-12 gap-8 items-end mb-10 pb-6 border-b border-white/[0.08]">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-mono font-medium uppercase tracking-[0.16em] text-[#A78BFA] mb-2">
+              Technology Expertise
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F2F2F2]">
+              Proven Platforms, Frameworks &amp; Integrations
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-[#9296A3] text-sm sm:text-base leading-relaxed">
+              Every stack decision optimizes for long-term code maintainability, operational speed, and economical Indian cloud hosting.
+            </p>
+          </div>
+        </RevealBlock>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {loading ? (
-            // Loading Skeletons
-            Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="bg-white/90 backdrop-blur-sm border border-border/60 rounded-2xl p-8 flex flex-col animate-pulse">
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="w-12 h-12 rounded-xl bg-muted" />
-                  <div className="h-6 bg-muted rounded w-24" />
-                </div>
-                <ul className="space-y-4">
-                  <li className="h-3 bg-muted rounded w-3/4" />
-                  <li className="h-3 bg-muted rounded w-5/6" />
-                  <li className="h-3 bg-muted rounded w-2/3" />
-                  <li className="h-3 bg-muted rounded w-1/2" />
-                </ul>
+        {/* Open Hairline-Divided Typographic Ledger */}
+        <div className="divide-y divide-white/[0.08] border-b border-white/[0.08]">
+          {displayGroups.map((group, idx) => (
+            <div
+              key={group.id || group.label}
+              className="grid md:grid-cols-12 gap-4 py-6 items-center hover:bg-white/[0.015] -mx-3 px-3 rounded transition-colors"
+            >
+              <div className="md:col-span-4 flex items-center gap-3">
+                <span className="font-mono text-xs font-medium text-[#6B7080] tabular-nums">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-display text-base sm:text-lg font-bold text-[#F2F2F2]">
+                  {group.label}
+                </h3>
               </div>
-            ))
-          ) : (
-            groups.map((g, i) => (
-              <div key={g.id || g.label} className="bg-white/90 backdrop-blur-sm border border-border/60 rounded-2xl p-8 card-3d hover:border-primary/30 animate-fade-in-up group relative overflow-hidden" style={{ animationDelay: `${i * 100}ms` }}>
-                <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-xl -mr-8 -mt-8 group-hover:bg-primary/10 transition-colors" />
-                <div className="flex items-center gap-4 mb-8 relative z-10">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center text-primary font-bold font-display text-lg group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-sm border border-primary/10">
-                    {String(i + 1).padStart(2, '0')}
-                  </div>
-                  <h3 className="font-display font-bold text-xl text-ink">{g.label}</h3>
-                </div>
-                <ul className="space-y-3">
-                  {g.items?.map((t) => (
-                    <li key={t} className="text-sm text-muted-foreground font-medium flex items-center before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-primary/50 before:mr-3">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
+              <div className="md:col-span-8 flex flex-wrap gap-2">
+                {group.items?.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 bg-[#1B1D24] border border-white/[0.08] hover:border-white/[0.22] hover:text-[#F2F2F2] rounded-sm text-xs sm:text-sm font-medium text-[#C7CAD3] transition-colors"
+                  >
+                    {tech}
+                  </span>
+                ))}
               </div>
-            ))
-          )}
+            </div>
+          ))}
         </div>
       </div>
     </section>

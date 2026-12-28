@@ -1,18 +1,32 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { collection, addDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import { useToast } from "@/components/ui/use-toast";
-import { Loader2, ArrowRight } from "lucide-react";
+import { showErrorAlert, showSuccessAlert, showWarningAlert } from "@/lib/alerts";
+import { Loader2, ArrowRight, ChevronRight, ShieldCheck } from "lucide-react";
 import Layout from "@/components/Layout";
+import { SEO } from "@/components/SEO";
+import { RevealBlock } from "@/components/MotionPrimitives";
+import DedicatedServicePage from "@/pages/DedicatedServicePage";
+import { dedicatedServices } from "@/data/servicePages";
 
 const ServiceDetails = () => {
   const { serviceId } = useParams();
-  const { toast } = useToast();
-  
-  // Format the service ID into a readable title (e.g. mobile-app-development -> Mobile App Development)
-  const formattedTitle = serviceId 
-    ? serviceId.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
+
+  // Delegate directly to DedicatedServicePage when a full technical spec exists
+  if (serviceId && dedicatedServices[serviceId]) {
+    return <DedicatedServicePage serviceKey={serviceId} />;
+  }
+
+  return <ServiceInquiryFallback serviceId={serviceId} />;
+};
+
+const ServiceInquiryFallback = ({ serviceId }: { serviceId?: string }) => {
+  const formattedTitle = serviceId
+    ? serviceId
+        .split("-")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ")
     : "Service Details";
 
   const [formData, setFormData] = useState({
@@ -21,41 +35,47 @@ const ServiceDetails = () => {
     developerType: formattedTitle,
     description: "",
   });
-  
+
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.description) {
-      toast({
-        title: "Error",
-        description: "Please fill out all required fields.",
-        variant: "destructive",
-      });
+    if (!formData.name.trim() || !formData.email.trim() || !formData.description.trim()) {
+      void showWarningAlert(
+        "Required Fields Missing",
+        "Please fill out your name, work email, and project details before submitting."
+      );
       return;
     }
 
     setIsSubmitting(true);
     try {
-      await addDoc(collection(db, "service_inquiries"), {
-        ...formData,
-        timestamp: new Date().toISOString(),
-        source: "Service Details Page",
-      });
+      if (db) {
+        await addDoc(collection(db, "service_inquiries"), {
+          ...formData,
+          timestamp: new Date().toISOString(),
+          source: "Service Details Page",
+        });
+      } else {
+        const subject = encodeURIComponent(`[PrepX Service Inquiry] ${formData.developerType} - ${formData.name}`);
+        const body = encodeURIComponent(
+          `Name: ${formData.name}\nEmail: ${formData.email}\nService: ${formData.developerType}\n\n${formData.description}`
+        );
+        window.location.href = `mailto:hello@prepxinfotech.com?subject=${subject}&body=${body}`;
+      }
 
-      toast({
-        title: "Inquiry Received!",
-        description: "Our technical team will reach out to you within 24 hours.",
-      });
+      void showSuccessAlert(
+        "Inquiry Received!",
+        "Our technical team will review your request and respond within one business day."
+      );
 
       setFormData({ ...formData, name: "", email: "", description: "" });
     } catch (error) {
       console.error("Error adding document: ", error);
-      toast({
-        title: "Something went wrong",
-        description: "Please try again or email us directly.",
-        variant: "destructive",
-      });
+      void showErrorAlert(
+        "Submission Failed",
+        "Please try again or email us directly at hello@prepxinfotech.com."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -63,103 +83,120 @@ const ServiceDetails = () => {
 
   return (
     <Layout>
-      {/* Dynamic Header */}
-      <section className="pt-40 pb-20 px-6 lg:px-24 bg-gradient-to-b from-surface to-background border-b border-border">
-        <div className="container mx-auto max-w-4xl text-center">
-          <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary font-semibold text-xs tracking-widest uppercase mb-6">
-            Hire Expert Developers
-          </span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-ink mb-6">
+      <SEO
+        title={`${formattedTitle} | PREPX INFOTECH PRIVATE LIMITED`}
+        description={`Partner with PREPX INFOTECH for ${formattedTitle.toLowerCase()}. Share your project requirements and receive a technical roadmap.`}
+        canonical={`https://www.prepxinfotech.com/services/${serviceId || ""}`}
+      />
+      <section className="relative pt-32 pb-16 px-6 bg-[#08090D] border-b border-white/[0.08] overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 cyber-grid-bg opacity-45" aria-hidden="true" />
+        <RevealBlock className="container mx-auto max-w-4xl relative z-10" distance={10}>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-[#9296A3] mb-5">
+            <Link to="/" className="hover:text-[#F2F2F2] transition-colors">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-[#4D5260]" />
+            <Link to="/services" className="hover:text-[#F2F2F2] transition-colors">Services</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-[#4D5260]" />
+            <span className="text-white font-semibold">{formattedTitle}</span>
+          </nav>
+
+          <p className="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#A78BFA] mb-3">
+            Dedicated Engineering &amp; Delivery
+          </p>
+          <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-5 leading-tight [text-wrap:balance]">
             {formattedTitle}
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            Scale your team with top-tier {formattedTitle.toLowerCase()} experts. Share your requirements and we'll match you with the perfect talent.
+          <p className="text-base md:text-lg text-[#C7CAD3] leading-relaxed max-w-2xl">
+            Scale your team with experienced {formattedTitle.toLowerCase()} engineers. Share your requirements and we&apos;ll align the right architecture and talent.
           </p>
-        </div>
+        </RevealBlock>
       </section>
 
-      {/* Form Section */}
-      <section className="py-24 px-6 lg:px-24 bg-background">
+      <section className="py-16 md:py-20 px-6 bg-[#111318] border-b border-white/[0.08]">
         <div className="container mx-auto max-w-3xl">
-          <div className="bg-white rounded-3xl shadow-soft-xl border border-border/60 p-8 md:p-12">
-            <div className="mb-10 text-center">
-              <h2 className="text-2xl md:text-3xl font-display font-bold text-ink mb-3">
-                Let's Build Together
-              </h2>
-              <p className="text-muted-foreground">
-                Tell us what you need, and we'll get back to you with the right developers.
-              </p>
+          <RevealBlock className="gradient-border-box glass-panel p-8 md:p-10">
+            <div className="mb-8 flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-white/[0.08]">
+              <div>
+                <h2 className="text-2xl font-display font-bold text-white mb-2">
+                  Share Your Requirements
+                </h2>
+                <p className="text-sm text-[#9296A3]">
+                  Tell us what you need, and our engineering lead will respond within one business day.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#A78BFA] font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                100% NDA &amp; IP Protected
+              </span>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="name" className="text-sm font-semibold text-ink">
-                    Full Name <span className="text-red-500">*</span>
+                  <label htmlFor="name" className="text-xs font-mono uppercase tracking-wider font-semibold text-[#C7CAD3]">
+                    Full Name <span className="text-[#A78BFA]">*</span>
                   </label>
                   <input
                     type="text"
                     id="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-surface border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
-                    placeholder="John Doe"
+                    className="w-full px-4 py-3 rounded-md bg-[#08090D] border border-white/[0.14] text-white placeholder:text-[#6B7080] focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 transition-colors outline-none text-sm"
+                    placeholder="Ankit Verma"
                     disabled={isSubmitting}
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-semibold text-ink">
-                    Work Email <span className="text-red-500">*</span>
+                  <label htmlFor="email" className="text-xs font-mono uppercase tracking-wider font-semibold text-[#C7CAD3]">
+                    Work Email <span className="text-[#A78BFA]">*</span>
                   </label>
                   <input
                     type="email"
                     id="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-surface border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
-                    placeholder="john@company.com"
+                    className="w-full px-4 py-3 rounded-md bg-[#08090D] border border-white/[0.14] text-white placeholder:text-[#6B7080] focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 transition-colors outline-none text-sm"
+                    placeholder="ankit@company.in"
                     disabled={isSubmitting}
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="developerType" className="text-sm font-semibold text-ink">
+                <label htmlFor="developerType" className="text-xs font-mono uppercase tracking-wider font-semibold text-[#C7CAD3]">
                   Developer / Service Type
                 </label>
                 <select
                   id="developerType"
                   value={formData.developerType}
                   onChange={(e) => setFormData({ ...formData, developerType: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-surface border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none appearance-none"
+                  className="w-full px-4 py-3 rounded-md bg-[#08090D] border border-white/[0.14] text-white focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 transition-colors outline-none text-sm"
                   disabled={isSubmitting}
                 >
-                  <option value="Mobile App Development">Mobile App Development</option>
-                  <option value="Custom Software Development">Custom Software Development</option>
-                  <option value="SaaS Development">SaaS Development</option>
-                  <option value="Full-Stack Web Development">Full-Stack Web Development</option>
-                  <option value="Enterprise Application Development">Enterprise Application Development</option>
-                  <option value="IT Consulting">IT Consulting</option>
-                  <option value="Digital Transformation">Digital Transformation</option>
-                  <option value="AI & Automation">AI & Automation</option>
-                  <option value="UI/UX Design">UI/UX Design</option>
-                  <option value="E-commerce Development">E-commerce Development</option>
-                  <option value="ERP Development">ERP Development</option>
-                  <option value="CRM Development">CRM Development</option>
-                  <option value={formattedTitle}>{formattedTitle}</option>
+                  <option value="Mobile App Development" className="bg-[#111318]">Mobile App Development</option>
+                  <option value="Custom Software Development" className="bg-[#111318]">Custom Software Development</option>
+                  <option value="SaaS Development" className="bg-[#111318]">SaaS Development</option>
+                  <option value="Full-Stack Web Development" className="bg-[#111318]">Full-Stack Web Development</option>
+                  <option value="Enterprise Application Development" className="bg-[#111318]">Enterprise Application Development</option>
+                  <option value="IT Consulting" className="bg-[#111318]">IT Consulting</option>
+                  <option value="Digital Transformation" className="bg-[#111318]">Digital Transformation</option>
+                  <option value="UI/UX Design" className="bg-[#111318]">UI/UX Design</option>
+                  <option value="E-commerce Development" className="bg-[#111318]">E-commerce Development</option>
+                  <option value="ERP Development" className="bg-[#111318]">ERP Development</option>
+                  <option value="CRM Development" className="bg-[#111318]">CRM Development</option>
+                  <option value={formattedTitle} className="bg-[#111318]">{formattedTitle}</option>
                 </select>
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="description" className="text-sm font-semibold text-ink">
-                  Project Details <span className="text-red-500">*</span>
+                <label htmlFor="description" className="text-xs font-mono uppercase tracking-wider font-semibold text-[#C7CAD3]">
+                  Project Details <span className="text-[#A78BFA]">*</span>
                 </label>
                 <textarea
                   id="description"
                   rows={5}
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-surface border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none resize-none"
+                  className="w-full px-4 py-3 rounded-md bg-[#08090D] border border-white/[0.14] text-white placeholder:text-[#6B7080] focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 transition-colors outline-none resize-none text-sm"
                   placeholder="Tell us about your project, timeline, and the skills you are looking for..."
                   disabled={isSubmitting}
                 />
@@ -168,21 +205,22 @@ const ServiceDetails = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full group flex items-center justify-center gap-2 bg-primary text-white font-semibold py-4 rounded-xl hover:bg-primary/90 transition-all shadow-md disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full btn-primary-light flex items-center justify-center gap-2 font-semibold py-3.5 rounded-md disabled:opacity-70 disabled:cursor-not-allowed text-sm"
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    Sending Request...
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Sending Request...</span>
                   </>
                 ) : (
                   <>
-                    Connect With Us <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    <span>Connect With Us</span>
+                    <ArrowRight className="w-4 h-4" />
                   </>
                 )}
               </button>
             </form>
-          </div>
+          </RevealBlock>
         </div>
       </section>
     </Layout>

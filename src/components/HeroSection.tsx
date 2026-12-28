@@ -1,170 +1,372 @@
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { useState, useEffect } from "react";
-import { collection, getDocs, query, orderBy } from "firebase/firestore";
-import { db } from "@/lib/firebase";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import CyberCanvasBackground from "@/components/CyberCanvasBackground";
+import MagneticButton from "@/components/MagneticButton";
+import SystemPreviewFrame, { type SystemPreviewType } from "@/components/SystemPreviewFrame";
+import { cyberHeroArchImg } from "@/data/illustrations";
+import { easeOutExpo } from "@/lib/motion";
 
-export interface HeroSlide {
-  id: string;
-  imageUrl: string;
-  altText: string;
-  order: number;
-}
+gsap.registerPlugin(ScrollTrigger);
+
+const heroSystems: Array<{
+  id: SystemPreviewType;
+  tabLabel: string;
+  caption: string;
+  to: string;
+}> = [
+  {
+    id: "school-erp",
+    tabLabel: "School & ERP",
+    caption: "Multi-Role Admissions, Fee Ledgers & Mobile Parent Portals",
+    to: "/school-management-software",
+  },
+  {
+    id: "hospital-hms",
+    tabLabel: "Hospital HMS",
+    caption: "OPD Queues, Pathology Lab PDFs & Pharmacy GST Billing",
+    to: "/hospital-management-software",
+  },
+  {
+    id: "hrms-suite",
+    tabLabel: "HRMS & Payroll",
+    caption: "Enterprise Geo-Attendance, Shift Rosters & Payroll Suite",
+    to: "/hrms-software",
+  },
+];
+
+const corePillars = [
+  {
+    num: "01",
+    label: "Custom Software & ERPs",
+    sub: "Enterprise workflows, billing & multi-branch systems",
+    to: "/custom-software-development",
+  },
+  {
+    num: "02",
+    label: "Mobile App Engineering",
+    sub: "Android, iOS & Flutter apps built for production",
+    to: "/mobile-app-development",
+  },
+  {
+    num: "03",
+    label: "Industry Software Suites",
+    sub: "School ERP, Hospital HMS & Payroll HRMS",
+    to: "/solutions",
+  },
+  {
+    num: "04",
+    label: "Dedicated Developers",
+    sub: "8 flexible hiring & white-label engagement models",
+    to: "/hire-developers",
+  },
+];
 
 const HeroSection = () => {
-  const [slides, setSlides] = useState<HeroSlide[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [activeTab, setActiveTab] = useState<SystemPreviewType>("school-erp");
+  const currentSystem = heroSystems.find((s) => s.id === activeTab) ?? heroSystems[0];
+  const heroRef = useRef<HTMLElement | null>(null);
+  const bgImageRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
-    const fetchSlides = async () => {
-      try {
-        const q = query(collection(db, "hero_slider"), orderBy("order", "asc"));
-        const data = await getDocs(q);
-        setSlides(data.docs.map(doc => ({ ...doc.data(), id: doc.id } as HeroSlide)));
-      } catch (error) {
-        console.error("Error fetching hero slides:", error);
-      } finally {
-        setLoading(false);
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !heroRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      tl.from(".hero-word-inner", {
+        yPercent: 112,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.055,
+        clearProps: "transform,opacity",
+      })
+        .from(
+          ".hero-reveal",
+          {
+            y: 22,
+            opacity: 0,
+            duration: 0.68,
+            stagger: 0.075,
+            clearProps: "transform,opacity",
+          },
+          "-=0.45"
+        )
+        .from(
+          ".hero-pillar",
+          {
+            y: 16,
+            opacity: 0,
+            duration: 0.56,
+            stagger: 0.07,
+            clearProps: "transform,opacity",
+          },
+          "-=0.32"
+        );
+
+      if (bgImageRef.current) {
+        gsap.to(bgImageRef.current, {
+          yPercent: 11,
+          scale: 1.06,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
       }
-    };
-    fetchSlides();
+
+      gsap.to(".hero-orb-parallax", {
+        yPercent: -18,
+        rotation: 8,
+        ease: "none",
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
   }, []);
 
-  useEffect(() => {
-    if (slides.length <= 1) return;
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % slides.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [slides.length]);
-
   return (
-    <section className="relative min-h-[92vh] flex items-center bg-background text-ink pt-24 pb-16 overflow-hidden">
-      {/* Animated Curvy Background Canvas */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Layer 1: Morphing Aurora Blobs */}
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-br from-primary/10 to-indigo-500/10 blur-[80px] mix-blend-multiply opacity-80 animate-morph duration-[12000ms] origin-center" />
-        <div className="absolute -bottom-32 -left-32 w-[600px] h-[600px] bg-gradient-to-tr from-cyan-500/10 to-blue-500/10 blur-[80px] mix-blend-multiply opacity-60 animate-morph duration-[15000ms] delay-700 origin-center" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[400px] bg-violet-500/5 blur-[100px] opacity-50 animate-morph duration-[10000ms]" />
-        
-        {/* Layer 2: Animated SVG Waves (Subtle) */}
-        <div className="absolute bottom-0 left-0 right-0 h-full overflow-hidden opacity-30">
-          <svg className="absolute bottom-0 left-0 w-[200%] h-full text-primary/5 animate-wave origin-bottom" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
-            <path d="M0,256L48,229.3C96,203,192,149,288,154.7C384,160,480,224,576,218.7C672,213,768,139,864,128C960,117,1056,171,1152,197.3C1248,224,1344,224,1392,224L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
-            <path d="M1440,256L1488,229.3C1536,203,1632,149,1728,154.7C1824,160,1920,224,2016,218.7C2112,213,2208,139,2304,128C2400,117,2496,171,2592,197.3C2688,224,2784,224,2832,224L2880,224L2880,320L2832,320C2784,320,2688,320,2592,320C2496,320,2400,320,2304,320C2208,320,2112,320,2016,320C1920,320,1824,320,1728,320C1632,320,1536,320,1488,320L1440,320Z" transform="translate(-1440, 0)"></path>
-          </svg>
-          <svg className="absolute bottom-0 left-0 w-[200%] h-[80%] text-blue-500/5 animate-wave opacity-70 origin-bottom" style={{ animationDuration: '20s', animationDirection: 'reverse' }} fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
-            <path d="M0,128L60,144C120,160,240,192,360,186.7C480,181,600,139,720,144C840,149,960,203,1080,213.3C1200,224,1320,192,1380,176L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
-            <path d="M1440,128L1500,144C1560,160,1680,192,1800,186.7C1920,181,2040,139,2160,144C2280,149,2400,203,2520,213.3C2640,224,2760,192,2820,176L2880,160L2880,320L2820,320C2760,320,2640,320,2520,320C2400,320,2280,320,2160,320C2040,320,1920,320,1800,320C1680,320,1560,320,1500,320L1440,320Z" transform="translate(-1440, 0)"></path>
-          </svg>
-        </div>
-        
-        <div className="absolute inset-0 dot-grid opacity-[0.1]" />
+    <section
+      ref={heroRef}
+      className="relative pt-24 lg:pt-28 pb-10 lg:pb-14 px-4 sm:px-6 bg-[#08090D] overflow-hidden border-b border-white/[0.08]"
+    >
+      {/* Muted monochrome architectural backdrop with subtle scroll parallax */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img
+          ref={bgImageRef}
+          src={cyberHeroArchImg}
+          alt=""
+          className="w-full h-full object-cover opacity-[0.18] grayscale-[0.7] contrast-[1.08] will-change-transform"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#08090D]/85 via-[#08090D]/80 to-[#08090D]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#08090D] via-[#08090D]/75 to-transparent" />
       </div>
 
-      <div className="container relative z-10 mx-auto max-w-7xl px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
-          
-          {/* Left: Content */}
-          <div className="flex-1 animate-fade-in-up relative z-20">
-            <div className="absolute -top-20 -left-20 w-64 h-64 bg-primary/20 rounded-full blur-[80px] pointer-events-none" />
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-border/50 text-primary font-semibold text-xs tracking-wider uppercase mb-6 shadow-sm">
-              🚀 Trusted by startups & enterprises
-            </span>
-            <h1 className="font-display font-bold leading-[1.2] mb-6 text-4xl sm:text-5xl lg:text-6xl text-ink tracking-tight">
-              We Build Mobile Apps,
-              <br className="hidden lg:block" /> Scale Your Team,
-              <br className="hidden lg:block" /> and <span className="text-primary relative inline-block">
-                Launch MVPs
-                <svg className="absolute w-full h-4 -bottom-1 left-0 text-primary/20" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" strokeWidth="4"/></svg>
+      {/* Subtle architectural grid & calm particle field */}
+      <div className="pointer-events-none absolute inset-0 cyber-grid-bg opacity-55" aria-hidden="true" />
+      <CyberCanvasBackground className="opacity-65" />
+
+      {/* Restrained indigo & lavender atmospheric lighting */}
+      <div
+        className="pointer-events-none absolute -top-32 right-[12%] w-[440px] h-[440px] rounded-full bg-[#6366F1]/[0.07] blur-[130px] animate-ambient-drift"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute bottom-12 left-[8%] w-[360px] h-[360px] rounded-full bg-[#A78BFA]/[0.05] blur-[130px] animate-ambient-drift-slow"
+        aria-hidden="true"
+      />
+
+      <div className="pointer-events-none absolute bottom-0 inset-x-0 h-px subtle-hairline" aria-hidden="true" />
+
+      <div className="container mx-auto relative z-10 px-0 sm:px-2">
+        <div className="grid lg:grid-cols-12 gap-9 lg:gap-12 items-center pb-10 lg:pb-12 border-b border-white/[0.08]">
+          {/* Left Editorial Value Proposition */}
+          <div className="lg:col-span-6 min-w-0">
+            <div className="hero-reveal inline-flex items-center gap-2 max-w-full px-3 py-1.5 rounded bg-white/[0.03] border border-white/[0.1] text-[10px] sm:text-[11px] font-mono font-medium uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#C7CAD3] mb-4 sm:mb-5">
+              <Terminal className="w-3.5 h-3.5 text-[#A78BFA] shrink-0" />
+              <span className="truncate sm:whitespace-normal">PREPX INFOTECH PRIVATE LIMITED · INDIA</span>
+            </div>
+
+            <h1
+              className="font-display font-bold text-[#F2F2F2] leading-[1.08] tracking-[-0.03em] mb-4 sm:mb-5 break-words"
+              style={{ fontSize: "clamp(1.82rem, 3.65vw, 3.25rem)" }}
+            >
+              <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em] mr-[0.26em]">
+                <span className="hero-word-inner inline-block">Enterprise</span>
+              </span>
+              <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em] mr-[0.26em]">
+                <span className="hero-word-inner inline-block">Software,</span>
+              </span>
+              <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em] mr-[0.26em]">
+                <span className="hero-word-inner inline-block text-gradient-accent">Mobile Apps, ERP</span>
+              </span>
+              <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em] mr-[0.26em]">
+                <span className="hero-word-inner inline-block">Solutions</span>
+              </span>
+              <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em] mr-[0.26em]">
+                <span className="hero-word-inner inline-block">&amp;</span>
+              </span>
+              <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em] mr-[0.26em]">
+                <span className="hero-word-inner inline-block">Dedicated</span>
+              </span>
+              <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]">
+                <span className="hero-word-inner inline-block">Developers</span>
               </span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed font-light">
-              PrepX Infotech is a software development company headquartered in Bihar, India, helping startups and businesses build modern digital products for markets across India and globally.
+
+            <p className="hero-reveal text-sm sm:text-base text-[#9296A3] leading-relaxed max-w-xl mb-5 sm:mb-6">
+              An Indian IT &amp; software engineering company delivering custom business software, Android &amp; iOS applications, ERP and automation platforms, and dedicated development teams for enterprises, institutions, and growing businesses.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 mb-12">
-              <Link
-                to="/hire-developers"
-                className="bg-primary text-white hover:bg-primary/90 btn-3d px-8 py-4 font-bold text-sm uppercase tracking-wider rounded-xl flex items-center justify-center gap-2"
-              >
-                Hire Developers <ArrowRight size={18} />
-              </Link>
-              <Link
-                to="/mvp-development"
-                className="bg-white/80 backdrop-blur-sm text-ink border border-border/60 hover:border-primary/50 hover:bg-white btn-3d px-8 py-4 font-bold text-sm uppercase tracking-wider rounded-xl flex items-center justify-center"
-              >
-                Start Your MVP
-              </Link>
-            </div>
 
-            {/* Social Proof Micro-row */}
-            <div className="flex items-center gap-4 text-sm font-semibold text-muted-foreground bg-white/50 backdrop-blur-sm w-fit px-4 py-2 rounded-lg border border-border/40 shadow-sm">
-              <div className="flex items-center text-amber-500">
-                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-              </div>
-              <span className="w-1 h-1 rounded-full bg-border" />
-              <span>Rated 4.9/5</span>
-              <span className="w-1 h-1 rounded-full bg-border" />
-              <span>50+ Projects Delivered</span>
-            </div>
-          </div>
-
-          {/* Right: Dynamic Image Slider */}
-          <div className="flex-1 w-full relative h-[400px] lg:h-[600px] animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-primary/5 to-transparent rounded-[2rem] transform rotate-2 scale-105 blur-sm" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
-            
-            <div className="relative w-full h-full rounded-3xl overflow-hidden card-3d border border-white/60 bg-muted/20">
-              {loading ? (
-                <div className="w-full h-full animate-pulse bg-muted/50" />
-              ) : slides.length > 0 ? (
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={currentIndex}
-                    src={slides[currentIndex].imageUrl}
-                    alt={slides[currentIndex].altText}
-                    initial={{ opacity: 0, scale: 1.05 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.8, ease: "easeInOut" }}
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                </AnimatePresence>
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-                  No slides available
+            <div className="hero-reveal grid sm:grid-cols-2 gap-2.5 mb-6 sm:mb-7 text-xs sm:text-sm text-[#D1D4DD] font-medium">
+              {[
+                "Custom Software & ERP Development",
+                "Android, iOS & Flutter Mobile Apps",
+                "School, Hospital & HRMS Solutions",
+                "Dedicated Full-Time & Contract Teams",
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-2 min-w-0">
+                  <CheckCircle2 className="w-4 h-4 text-[#A78BFA] shrink-0" />
+                  <span className="leading-snug">{item}</span>
                 </div>
-              )}
+              ))}
             </div>
 
-            {/* Slider Dots */}
-            {slides.length > 1 && (
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-30 bg-black/20 backdrop-blur-md px-3 py-2 rounded-full">
-                {slides.map((_, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setCurrentIndex(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      currentIndex === idx ? "w-6 bg-white" : "w-2 bg-white/50 hover:bg-white/80"
-                    }`}
-                    aria-label={`Go to slide ${idx + 1}`}
-                  />
-                ))}
-              </div>
-            )}
-            
-            {/* Floating decorative elements */}
-            <div className="absolute top-1/4 -left-8 bg-white/90 backdrop-blur-xl p-4 rounded-2xl shadow-3d border border-white/80 flex items-center gap-4 animate-float z-20" style={{ animationDuration: '6s', animationDelay: '-2s' }}>
-              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold shadow-inner">{"</>"}</div>
-              <div>
-                <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider">Sprint</p>
-                <p className="text-sm font-bold text-ink">Completed</p>
-              </div>
+            <div className="hero-reveal flex flex-wrap items-center gap-3">
+              <MagneticButton>
+                <Link
+                  to="/contact"
+                  className="btn-primary-light px-5 py-2.5 sm:py-3 text-sm font-semibold rounded-md inline-flex items-center gap-2 whitespace-nowrap group"
+                >
+                  <span>Request Consultation</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
+              </MagneticButton>
+              <MagneticButton strength={0.14}>
+                <Link
+                  to="/hire-developers"
+                  className="btn-secondary-dark px-5 py-2.5 sm:py-3 text-sm font-semibold rounded-md inline-block whitespace-nowrap"
+                >
+                  Hire Dedicated Developers
+                </Link>
+              </MagneticButton>
+              <Link
+                to="/portfolio"
+                className="text-sm font-medium text-[#9296A3] hover:text-[#F2F2F2] px-1.5 py-2 transition-colors whitespace-nowrap"
+              >
+                View Case Studies →
+              </Link>
             </div>
           </div>
 
+          {/* Right Graphite Interactive System Console with Subtle 3D Ambient Orbital Geometry */}
+          <div className="lg:col-span-6 min-w-0 hero-reveal relative">
+            {/* Subtle 3D-style abstract orbital ring */}
+            <div
+              aria-hidden="true"
+              className="hero-orb-parallax pointer-events-none hidden lg:block absolute -top-12 -right-12 w-56 h-56 -z-10"
+              style={{ perspective: "900px" }}
+            >
+              <div className="w-full h-full rounded-full border border-[#A78BFA]/20 animate-float-orb-3d shadow-[0_0_40px_-14px_rgba(167,139,250,0.3)]" />
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden lg:block absolute -bottom-8 -left-8 w-28 h-28 rounded-xl border border-white/[0.08] bg-white/[0.015] animate-float-plane-3d -z-10"
+            />
+
+            <div className="gradient-border-box p-3.5 sm:p-5 glass-panel shadow-soft-xl max-w-full overflow-hidden relative">
+              {/* Subtle horizontal light beam sweep */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 w-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#A78BFA]/55 to-transparent animate-scan-beam"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
+                <span className="text-[10px] sm:text-[11px] font-mono font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#9296A3] flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] shrink-0" aria-hidden="true" />
+                  Production Systems Showcase
+                </span>
+                <div
+                  className="flex flex-wrap items-center bg-[#08090D] border border-white/[0.08] rounded p-0.5 gap-0.5 max-w-full"
+                  role="tablist"
+                  aria-label="Preview enterprise software suites"
+                >
+                  {heroSystems.map((sys) => {
+                    const active = activeTab === sys.id;
+                    return (
+                      <button
+                        key={sys.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setActiveTab(sys.id)}
+                        className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium rounded-sm transition-colors whitespace-nowrap ${
+                          active
+                            ? "bg-[#1B1D24] text-[#F2F2F2] border border-white/[0.12]"
+                            : "text-[#9296A3] hover:text-[#F2F2F2] border border-transparent"
+                        }`}
+                      >
+                        {sys.tabLabel}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="min-h-[240px] sm:min-h-[280px] overflow-x-auto">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeTab}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.24, ease: easeOutExpo }}
+                  >
+                    <SystemPreviewFrame type={activeTab} />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              <div className="mt-3.5 pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-[#9296A3] font-medium min-w-0">{currentSystem.caption}</span>
+                <Link
+                  to={currentSystem.to}
+                  className="font-semibold text-[#F2F2F2] hover:text-[#A78BFA] transition-colors inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+                >
+                  <span>Inspect Specification</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom 4 Practice Pillars */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] pt-6">
+          {corePillars.map((item, idx) => (
+            <Link
+              key={item.num}
+              to={item.to}
+              className={`hero-pillar group py-4 sm:py-2 ${
+                idx === 0 ? "sm:pr-6" : idx === 3 ? "sm:pl-6" : "sm:px-6"
+              } flex items-start justify-between gap-3 transition-colors`}
+            >
+              <div className="min-w-0">
+                <div className="font-mono text-[11px] font-medium text-[#6B7080] group-hover:text-[#A78BFA] transition-colors tabular-nums mb-1">
+                  {item.num}
+                </div>
+                <div className="font-display text-sm font-semibold text-[#F2F2F2] group-hover:text-white transition-colors">
+                  {item.label}
+                </div>
+                <div className="text-xs text-[#9296A3] mt-0.5 leading-snug">{item.sub}</div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-[#6B7080] group-hover:text-[#A78BFA] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
+            </Link>
+          ))}
+        </div>
+
+        {/* Subtle Scroll Indicator */}
+        <div className="hidden md:flex justify-center pt-5">
+          <a
+            href="#about-prepx"
+            aria-label="Scroll to company overview"
+            className="inline-flex flex-col items-center gap-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#6B7080] hover:text-[#F2F2F2] transition-colors"
+          >
+            <span>Scroll</span>
+            <ChevronDown className="w-3.5 h-3.5 animate-float-smooth" />
+          </a>
         </div>
       </div>
     </section>

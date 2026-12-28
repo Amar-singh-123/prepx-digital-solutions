@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
@@ -7,16 +8,17 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: "1.5rem",
       screens: {
-        "2xl": "1400px",
+        "2xl": "1260px",
       },
     },
     extend: {
       fontFamily: {
-        display: ["Sora", "system-ui", "sans-serif"],
-        body: ["Inter", "system-ui", "sans-serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ["'Plus Jakarta Sans'", "system-ui", "sans-serif"],
+        body: ["'IBM Plex Sans'", "system-ui", "sans-serif"],
+        sans: ["'IBM Plex Sans'", "system-ui", "sans-serif"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -52,25 +54,26 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        obsidian: "#08090D",
+        charcoal: "#111318",
+        graphite: "#1B1D24",
+        ink: "#F2F2F2",
+        "muted-grey": "#9296A3",
+        indigo: "#6366F1",
+        purple: "#A78BFA",
+        cyan: "#22D3EE",
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 1px)",
+        sm: "calc(var(--radius) - 2px)",
       },
       boxShadow: {
-        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
-        'soft-md': '0 8px 30px rgba(0, 0, 0, 0.04)',
-        'soft-xl': '0 20px 40px -15px rgba(0,0,0,0.05)',
-        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
-        'glow': '0 0 20px rgba(59, 130, 246, 0.5)',
-        '3d': '0px 10px 30px -5px rgba(0, 0, 0, 0.1), 0px 4px 10px -2px rgba(0, 0, 0, 0.06), 0px 2px 4px -1px rgba(0, 0, 0, 0.04)',
-        '3d-hover': '0px 25px 50px -12px rgba(0, 0, 0, 0.25), 0px 12px 24px -6px rgba(0, 0, 0, 0.15), 0px 4px 8px -2px rgba(0, 0, 0, 0.1)',
-        '3d-button': '0px 6px 15px -3px rgba(0, 0, 0, 0.15), 0px 3px 6px -2px rgba(0, 0, 0, 0.1), inset 0px 1px 0px rgba(255, 255, 255, 0.4), inset 0px -2px 0px rgba(0, 0, 0, 0.1)',
-        '3d-button-hover': '0px 12px 25px -5px rgba(0, 0, 0, 0.2), 0px 6px 12px -3px rgba(0, 0, 0, 0.12), inset 0px 1px 0px rgba(255, 255, 255, 0.5), inset 0px -2px 0px rgba(0, 0, 0, 0.15)',
-        '3d-button-active': '0px 2px 4px rgba(0, 0, 0, 0.1), inset 0px 4px 8px rgba(0, 0, 0, 0.15)',
-        '3d-card': '0px 15px 35px -5px rgba(0,0,0,0.07), 0px 5px 15px -3px rgba(0,0,0,0.04), inset 0px 1px 0px rgba(255,255,255,0.7)',
-        '3d-card-hover': '0px 30px 60px -10px rgba(0,0,0,0.12), 0px 15px 30px -5px rgba(0,0,0,0.08), 0px 5px 10px -2px rgba(0,0,0,0.04), inset 0px 1px 0px rgba(255,255,255,0.9)',
+        soft: "0 4px 20px -6px rgba(0, 0, 0, 0.55)",
+        "soft-md": "0 12px 32px -12px rgba(0, 0, 0, 0.72)",
+        "soft-xl": "0 24px 56px -18px rgba(0, 0, 0, 0.88)",
+        neon: "0 14px 36px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08)",
+        "neon-violet": "0 14px 36px -14px rgba(99, 102, 241, 0.25)",
       },
       keyframes: {
         "accordion-down": {
@@ -81,22 +84,12 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "float": {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
-        "fade-in-up": {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "float": "float 6s ease-in-out infinite",
-        "fade-in-up": "fade-in-up 0.6s ease-out forwards",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [tailwindcssAnimate],
 } satisfies Config;
